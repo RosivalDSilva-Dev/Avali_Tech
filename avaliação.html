@@ -446,7 +446,7 @@ var qrcode = function() {
       case 'Numeric' :
         newData = qrNumber(data);
         break;
-      case 'Byte' :
+      case 'Alphanumeric' :
         newData = qrAlphaNum(data);
         break;
       case 'Byte' :
@@ -2455,7 +2455,7 @@ prova.addEventListener('submit', evento => {
   const codigo = ['SAH1','DEMO01',turma.value,aluno.value,folha.value,marcacoes].join('|');
   el('codigo').value = codigo;
   const matriz = qrcode(0, 'M');
-  matriz.addData(codigo, 'Alphanumeric');
+  matriz.addData(codigo, 'Byte');
   matriz.make();
   const canvas = el('qr'), modulos = matriz.getModuleCount(), escala = 8, margem = 4;
   canvas.width = canvas.height = (modulos + margem * 2) * escala;
