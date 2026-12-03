@@ -38,7 +38,7 @@
 .choice-tile:has(input:checked){background:#e0f2ec;border:2px solid #176045;padding:7px 9px}
 .choice-tile input{width:auto;min-height:0;margin:0 8px 0 0;accent-color:#174e79}
 .choice-tile .flow{max-height:285px}
-.question-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:7px}.question-meta #counter{margin:0}.question-meta #question-points{margin:0;padding:4px 9px;border:1px solid #829eb6;border-radius:7px;background:#eaf3fa;color:#173952;font-size:.92rem;font-weight:750;white-space:nowrap}.choice-tile .code-choice{margin:6px 0 0;padding:8px;font-size:.88em;white-space:pre-wrap;overflow-wrap:anywhere}.public-school{padding:18px 12px;background:#173c56;color:#fff;border-radius:12px 12px 0 0}.public-school h1{font-size:clamp(1.35rem,6vw,2rem);margin:0}.public-school p{margin:4px 0 0}.attempt-bar .student-value{max-width:16ch}#student{letter-spacing:.12em;text-transform:uppercase}#code-help{font-size:.85rem;margin:0 0 10px;color:#35536a}</style><header class="student-masthead"><div class="student-school public-school"><h1>Avaliação de recuperação</h1><p>14 questões · 20 pontos</p></div></header><div id="attempt-bar" class="attempt-bar"><div class="student-school school-lines"><div class="student-details"><div class="student-fields"><span class="student-name"><b>Código:</b> <strong id="attempt-code" class="student-value"></strong></span></div></div><div class="attempt-actions"><b id="attempt-sheet">Folha —</b><button type="button" id="deliver-now" hidden>Entregar agora</button></div></div></div><main><section id="setup"><h2>Identificação</h2><p>Informe o código individual que você recebeu e selecione a letra impressa na folha.</p><p class="sheet-start"><strong>Como usar a folha:</strong> em cada questão, encontre na folha impressa a caixa com o código destacado na tela. Leia o conteúdo da caixa e responda no celular.</p><label>Código individual <input id="student" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10" aria-describedby="code-help"></label><p id="code-help">Use o código de cinco caracteres informado pelo professor.</p><label>Folha <select id="sheet"><option value="">Selecione</option><option>G</option><option>M</option><option>N</option><option>P</option><option>T</option><option>U</option></select></label><button id="start">Começar ou continuar</button></section><section id="exercise" hidden><div class="question-meta"><p id="counter"></p><p id="question-points"></p></div><progress id="progress" max="14" aria-label="Questões respondidas"></progress><div class="sheet-guide" aria-labelledby="sheet-cue"><p id="sheet-cue">Consulte <strong id="ref-code"></strong> na folha</p><p>Procure a caixa com esse código na folha impressa. Use o conteúdo dela para responder abaixo.</p></div><h2 id="prompt"></h2><div id="fields"></div><div class="actions"><button class="secondary" id="back">Anterior</button><button id="next">Próxima</button><button id="finish">Gerar QR de entrega</button></div></section><p id="notice" role="status"></p><section id="delivery" hidden><h2>Entrega</h2><p id="delivery-summary"></p><p>Mostre o QR ou compartilhe o código abaixo com o professor.</p><canvas id="qr" role="img" aria-label="QR da entrega"></canvas><label>Código de entrega<textarea id="payload" readonly rows="4"></textarea></label><button class="secondary" id="edit">Voltar à avaliação</button></section></main><script>//---------------------------------------------------------------------
+.question-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:7px}.question-meta #counter{margin:0}.question-meta #question-points{margin:0;padding:4px 9px;border:1px solid #829eb6;border-radius:7px;background:#eaf3fa;color:#173952;font-size:.92rem;font-weight:750;white-space:nowrap}.choice-tile .code-choice{margin:6px 0 0;padding:8px;font-size:.88em;white-space:pre-wrap;overflow-wrap:anywhere}.public-school{padding:18px 12px;background:#173c56;color:#fff;border-radius:12px 12px 0 0}.public-school h1{font-size:clamp(1.35rem,6vw,2rem);margin:0}.public-school p{margin:4px 0 0}.attempt-bar .student-value{max-width:16ch}#student{letter-spacing:.12em;text-transform:uppercase}#code-help{font-size:.85rem;margin:0 0 10px;color:#35536a}.student-details .page-exits{font-weight:700;color:#35536a}.page-exits[data-returned=true]{background:#fff1cc;border-radius:4px;padding:2px 5px;color:#683e07}</style><header class="student-masthead"><div class="student-school public-school"><h1>Avaliação de recuperação</h1><p>14 questões · 20 pontos</p></div></header><div id="attempt-bar" class="attempt-bar"><div class="student-school school-lines"><div class="student-details"><div class="student-fields"><span class="student-name"><b>Código:</b> <strong id="attempt-code" class="student-value"></strong></span></div><p id="page-exits" class="page-exits" role="status" hidden></p></div><div class="attempt-actions"><b id="attempt-sheet">Folha —</b><button type="button" id="deliver-now" hidden>Entregar agora</button></div></div></div><main><section id="setup"><h2>Identificação</h2><p>Informe o código individual que você recebeu e selecione a letra impressa na folha.</p><p class="sheet-start"><strong>Como usar a folha:</strong> em cada questão, encontre na folha impressa a caixa com o código destacado na tela. Leia o conteúdo da caixa e responda no celular.</p><label>Código individual <input id="student" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10" aria-describedby="code-help"></label><p id="code-help">Use o código de cinco caracteres informado pelo professor.</p><label>Folha <select id="sheet"><option value="">Selecione</option><option>G</option><option>M</option><option>N</option><option>P</option><option>T</option><option>U</option></select></label><button id="start">Começar ou continuar</button></section><section id="exercise" hidden><div class="question-meta"><p id="counter"></p><p id="question-points"></p></div><progress id="progress" max="14" aria-label="Questões respondidas"></progress><div class="sheet-guide" aria-labelledby="sheet-cue"><p id="sheet-cue">Consulte <strong id="ref-code"></strong> na folha</p><p>Procure a caixa com esse código na folha impressa. Use o conteúdo dela para responder abaixo.</p></div><h2 id="prompt"></h2><div id="fields"></div><div class="actions"><button class="secondary" id="back">Anterior</button><button id="next">Próxima</button><button id="finish">Gerar QR de entrega</button></div></section><p id="notice" role="status"></p><section id="delivery" hidden><h2>Entrega</h2><p id="delivery-summary"></p><p>Mostre o QR ou compartilhe o código abaixo com o professor.</p><canvas id="qr" role="img" aria-label="QR da entrega"></canvas><label>Código de entrega<textarea id="payload" readonly rows="4"></textarea></label><button class="secondary" id="edit">Voltar à avaliação</button></section></main><script>//---------------------------------------------------------------------
 //
 // QR Code Generator for JavaScript
 //
@@ -2347,12 +2347,47 @@ el('student').addEventListener('input',updateIdentification);
 el('sheet').addEventListener('change',updateIdentification);
 updateIdentification();
 let student,sheet,key,questions,answers,index;
+let exits=0,attemptActive=false,pageAway=false;
+let startedAt=0,questionSince=null,questionMs={};
 function complete(q){return q.fields.every((field,i)=>{const value=answers[q.id]?.[i]?.trim();return field.pieces?new Set(value?.split('~').filter(piece=>field.pieces.includes(piece))).size===field.pieces.length:field.options?field.options.includes(value):/^-?\d+$/.test(value||'');});}
 const notice=message=>el('notice').textContent=message;
 function save(){
- try{localStorage.setItem(key+':rev3',JSON.stringify({answers,index}));notice('');}
+ try{localStorage.setItem(key+':rev3',JSON.stringify({answers,index,exits,startedAt,questionMs:questionSnapshot()}));notice('');}
  catch{notice('Salvamento indisponível. Mantenha a página aberta.');}
 }
+
+
+function questionSnapshot(){
+ const times={...questionMs};
+ if(questionSince!==null){
+  const id=questions[index].id;
+  times[id]=(times[id]||0)+Math.max(0,performance.now()-questionSince);
+ }
+ return times;
+}
+function pauseQuestion(){questionMs=questionSnapshot();questionSince=null;}
+function resumeQuestion(){if(attemptActive&&!document.hidden&&questionSince===null)questionSince=performance.now();}
+addEventListener('pagehide',()=>{
+ if(!attemptActive)return;
+ pauseQuestion();save();
+});
+
+function showPageExits(returned=false){
+ const message=el('page-exits');
+ message.hidden=false;
+ message.textContent=(returned?'Você saiu da página. ':'')+'Saídas registradas: '+exits;
+ message.dataset.returned=String(returned);
+}
+document.addEventListener('visibilitychange',()=>{
+ if(!attemptActive)return;
+ if(document.hidden){
+  if(pageAway)return;
+  pageAway=true;exits++;pauseQuestion();save();
+ }else if(pageAway){
+  pageAway=false;resumeQuestion();showPageExits(true);
+ }
+});
+
 function shuffle(items,seed){
  let state=2166136261;
  for(const c of seed)state=Math.imul(state^c.charCodeAt(0),16777619)>>>0;
@@ -2368,6 +2403,11 @@ el('start').onclick=()=>{
  questions=shuffle(banks[sheet],key);
  let saved={};try{saved=JSON.parse(localStorage.getItem(key+':rev3'))||{};}catch{}
  answers=saved.answers||{}; index=Math.min(saved.index||0,questions.length-1);
+ exits=Number.isSafeInteger(saved.exits)&&saved.exits>=0?saved.exits:0;
+ startedAt=Number.isSafeInteger(saved.startedAt)&&saved.startedAt>0?saved.startedAt:Date.now();
+ questionMs=Object.fromEntries(questions.map(q=>[q.id,Number.isFinite(saved.questionMs?.[q.id])&&saved.questionMs[q.id]>=0?saved.questionMs[q.id]:0]));
+ questionSince=null;attemptActive=true;pageAway=false;resumeQuestion();showPageExits();save();
+
  updateIdentification();
  el('deliver-now').hidden=false;
  el('setup').hidden=true;el('exercise').hidden=false;render();
@@ -2424,13 +2464,14 @@ function render(){
  el('back').disabled=index===0;el('next').hidden=index===questions.length-1;
  el('finish').hidden=index!==questions.length-1;
 }
-function go(step){index+=step;save();render();el('exercise').scrollIntoView();}
+function go(step){pauseQuestion();index+=step;resumeQuestion();save();render();el('exercise').scrollIntoView();}
 el('back').onclick=()=>go(-1);el('next').onclick=()=>go(1);
 for(const event of ['copy','contextmenu'])el('exercise').addEventListener(event,e=>{if(!e.target.closest('input,select'))e.preventDefault();});
-el('edit').onclick=()=>{el('delivery').hidden=true;el('exercise').hidden=false;el('deliver-now').hidden=false;el('exercise').scrollIntoView();};
+el('edit').onclick=()=>{attemptActive=true;pageAway=false;resumeQuestion();showPageExits();el('delivery').hidden=true;el('exercise').hidden=false;el('deliver-now').hidden=false;el('exercise').scrollIntoView();};
 function deliver(){
  const completed=count(), total=banks[sheet].length;
  if(completed<total&&!confirm('Você completou '+completed+' de '+total+' questões. Entregar com as respostas que já fez? As partes em branco valem zero.'))return;
+ pauseQuestion();attemptActive=false;save();
  const encoded=banks[sheet].map(q=>q.fields.map((field,i)=>{
    const answer=answers[q.id]?.[i]?.trim()||'';
    if(field.options){const choice=field.options.indexOf(answer);return choice<0?'':String(choice);}
@@ -2439,7 +2480,10 @@ function deliver(){
  }));
  el('delivery-summary').textContent=completed===total?'Todas as '+total+' questões foram completadas.':completed+' de '+total+' questões completas. O QR inclui as respostas registradas até aqui.';
  el('deliver-now').hidden=true;
- const code='SAHR4|'+JSON.stringify([student,sheet,encoded]);el('payload').value=code;
+ const code='SAHR4|'+JSON.stringify([student,sheet,encoded,exits,[
+   Math.floor(Math.max(0,Date.now()-startedAt)/1000),
+   banks[sheet].map(q=>Math.floor((questionMs[q.id]||0)/1000))
+ ]]);el('payload').value=code;
  el('exercise').hidden=true;el('delivery').hidden=false;
  try{
  const matrix=qrcode(0,'M');matrix.addData(unescape(encodeURIComponent(code)),'Byte');matrix.make();
